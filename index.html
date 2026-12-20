@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>متابعة الصلاة: م. عادل والدكتورة 🌹</title>
+<meta name="claude:search" content="متابعة الصلوات الخمس يوميا مع مواعيد الأذان في دسوق بكفر الشيخ. تسجل الصفحة وقت بدء كل صلاة وتأخيرها عن الأذان ومدة التسبيح بالثواني، ويتابعها شخص آخر لحظيا. مثل متتبع عادات أو مفكرة صلاة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--text:#1d2a24;--muted:#6b766f;--ac:#1f7a55;--act:#fff;--line:#e3e0d6;--warn:#b45309;--bad:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--card:#1b2620;--text:#e9efeb;--muted:#93a39a;--ac:#3fb485;--act:#08150f;--line:#2a3830;--warn:#f0b35a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#121a16;--card:#1b2620;--text:#e9efeb;--muted:#93a39a;--ac:#3fb485;--act:#08150f;--line:#2a3830;--warn:#f0b35a;--bad:#ff8a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:1.25rem;margin:4px 0;text-align:center}
+.sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.nav button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;width:44px;height:44px;font-size:1.1rem}
+.nav button:disabled{opacity:.35}
+.nav div{flex:1;text-align:center}.nav small{display:block;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.hd b{font-size:1.1rem}.hd span{color:var(--muted);font-size:.85rem}
+.row{font-size:.88rem;margin:3px 0}
+.ok{color:var(--ac)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mu{color:var(--muted)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button.a{flex:1;min-width:110px;padding:11px;border-radius:10px;border:1px solid var(--ac);background:var(--ac);color:var(--act);font:inherit;font-weight:600}
+button.a.o{background:transparent;color:var(--ac)}
+button.u{background:none;border:0;color:var(--muted);font:inherit;font-size:.78rem;text-decoration:underline;padding:6px 0}
+.live{color:var(--ac);font-weight:700;font-variant-numeric:tabular-nums}
+#next-p{text-align:center;font-size:.95rem;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{padding:5px 2px;text-align:center;font-size:.8rem;font-weight:400;color:var(--muted)}
+td.d{text-align:right;color:var(--text);white-space:nowrap}
+tr.r{cursor:pointer}
+.clk{text-align:center}#dayname{font-size:1.25rem;font-weight:700;color:var(--ac)}#hij{color:var(--muted);font-size:.82rem;margin:2px 0 10px}.clks{display:flex;gap:8px}.clks>div{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 4px}.clks small{display:block;color:var(--muted);font-size:.72rem}.clks b{font-size:1.2rem;font-variant-numeric:tabular-nums;direction:ltr;display:block}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;margin:8px 0}.grid{overflow-x:auto;margin:8px 0}#rtab td,#rtab th{font-size:.7rem;white-space:nowrap;padding:4px 6px}
+#msg{text-align:center;color:var(--muted);font-size:.85rem;min-height:1.2em}
+</style>
+</head>
+<body>
+<main>
+<h1>🕌 متابعة الصلاة</h1>
+<div class="sub" style="font-size:1.05rem;color:var(--text);font-weight:700">م. عادل 🤝 الدكتورة 🌹</div>
+<div class="sub">دسوق، كفر الشيخ (بتوقيت القاهرة) · المواعيد حسب الهيئة المصرية للمساحة وقد تختلف دقيقة أو دقيقتين</div>
+<div class="card clk"><div id="dayname"></div><div id="hij"></div><div class="clks"><div><small>🇪🇬 مصر (القاهرة)</small><b id="c-eg"></b></div><div><small>🇸🇦 السعودية (القصيم)</small><b id="c-sa"></b></div></div></div>
+<div class="card"><b>👥 مين دخل؟</b><div id="plist" style="margin-top:6px"><div class="row mu">جاري التحميل...</div></div></div>
+<div class="nav"><button id="nx">›</button><div><b id="dt"></b><small id="ds"></small></div><button id="pv">‹</button></div>
+<div id="next-p"></div>
+<div id="list"></div>
+<div class="card"><b>آخر 7 أيام</b><table id="hist"></table><div class="row mu">✓ في الوقت · ⚠ متأخرة · ✗ خرج الوقت · ؟ عدّى الوقت ولم تُسجَّل · — لسه ما جاش وقتها</div></div>
+<div class="card"><b>📊 السجل والتقارير</b><select id="rng"><option value="w0">آخر 7 أيام</option><option value="wl">الأسبوع الماضي (سبت–جمعة)</option><option value="wc">هذا الأسبوع</option><option value="d30">آخر 30 يوم</option><option value="ml">الشهر الماضي</option><option value="mc">هذا الشهر</option></select><div id="rsum"></div><div class="grid"><table id="rtab"></table></div><div class="btns"><button class="a o" id="csv">تنزيل CSV</button><button class="a o" id="cp">نسخ التقرير</button></div></div>
+<div id="msg">جاري التحميل...</div>
+</main>
+<script>
+(function(){
+const q=new URLSearchParams(location.hash.slice(1)),ls=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
+let u=q.get("db"),r=q.get("r");if(u)ls("db",u);else u=ls("db");if(r)ls("r",r);else r=ls("r");
+window.__DB=u;window.__ROLE=r==="a"?"a":"d";
+if(!u){window.__SETUP=true;document.addEventListener("DOMContentLoaded",()=>{document.body.innerHTML='<div style="max-width:480px;margin:24px auto;padding:16px;font-family:system-ui;direction:rtl;line-height:1.7"><h2>إعداد التطبيق (مرة واحدة)</h2><p>الصق رابط قاعدة بيانات Firebase، مثال: https://اسم-مشروعك-default-rtdb.firebaseio.com</p><input id="u" style="width:100%;padding:10px;direction:ltr" placeholder="https://...firebaseio.com"><button id="g" style="margin-top:10px;padding:12px;width:100%">جهّز اللينكات</button><div id="o"></div></div>';document.getElementById("g").onclick=()=>{const v=document.getElementById("u").value.trim().replace(/\/$/,"");if(!/^https:\/\//.test(v))return;const b=location.origin+location.pathname,e=encodeURIComponent(v);document.getElementById("o").innerHTML='<p><b>لينكك أنت (م. عادل):</b></p><textarea readonly style="width:100%;direction:ltr" rows="3">'+b+'#db='+e+'&r=a</textarea><p><b>لينك الدكتورة (ابعته لها):</b></p><textarea readonly style="width:100%;direction:ltr" rows="3">'+b+'#db='+e+'&r=d</textarea>'}})}
+const base=(u||"").replace(/\/$/,"");
+const rest=(p,m,b)=>fetch(base+"/"+p+".json",{method:m||"GET",body:b===undefined?undefined:JSON.stringify(b)}).then(x=>{if(!x.ok)throw new Error(x.status);return x.json()});
+const fb={doc:p=>({set:d=>rest(p,"PUT",d)}),collection:p=>({onSnapshot(cb,err){const poll=async()=>{try{const o=(await rest(p))||{};cb({docs:Object.keys(o).map(id=>({id,data:()=>o[id]}))})}catch(e){err&&err(e)}};poll();setInterval(poll,4000)}})};
+const us={id:async()=>window.__ROLE,profiles:async ids=>{const o={};ids.forEach(i=>{o[i]={name:i==="a"?"م. عادل":"الدكتورة"}});return o}};
+const dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
+window.claude={use:async n=>n==="db"?fb:n==="user"?us:n==="downloads"?dl:null};
+})();
+</script>
+<script>
+if(!window.__SETUP)(()=>{
+const LAT=31.13,LNG=30.65,TZ="Africa/Cairo";
+const P=[["fajr","الفجر","sunrise"],["dhuhr","الظهر","asr"],["asr","العصر","maghrib"],["maghrib","المغرب","isha"],["isha","العشاء","nfajr"]];
+const LATE_MIN=30;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const keyOf=ms=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(ms);
+const addD=(k,n)=>{const [y,m,d]=k.split("-").map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
+const tm=ms=>new Date(ms).toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit",timeZone:TZ});
+const mmss=s=>pad(Math.floor(s/60))+":"+pad(s%60);
+const rad=Math.PI/180,sin=x=>Math.sin(x*rad),cos=x=>Math.cos(x*rad);
+function tzOff(k){try{const s=new Intl.DateTimeFormat("en-US",{timeZone:TZ,timeZoneName:"longOffset"}).formatToParts(new Date(k+"T12:00:00Z")).find(p=>p.type==="timeZoneName").value;const m=s.match(/([+-])(\d+)(?::(\d+))?/);return m?(m[1]==="-"?-1:1)*(+m[2]+(+(m[3]||0))/60):2}catch(e){return 2}}
+const cache={};
+function times(k){
+  if(cache[k])return cache[k];
+  const [y,m,d]=k.split("-").map(Number),tz=tzOff(k);
+  const jd=Date.UTC(y,m-1,d,12)/864e5+2440587.5,D=jd-2451545;
+  const g=(357.529+0.98560028*D)%360,q=(280.459+0.98564736*D)%360;
+  const L=q+1.915*sin(g)+0.02*sin(2*g),e=23.439-0.00000036*D;
+  let RA=Math.atan2(cos(e)*sin(L),cos(L))/rad/15;RA=((RA%24)+24)%24;
+  const dec=Math.asin(sin(e)*sin(L))/rad;
+  let eq=q/15-RA;eq=((eq+12)%24+24)%24-12;
+  const noon=12+tz-LNG/15-eq;
+  const T=a=>Math.acos((sin(a)-sin(LAT)*sin(dec))/(cos(LAT)*cos(dec)))/rad/15;
+  const ae=Math.atan(1/(1+Math.tan(Math.abs(LAT-dec)*rad)))/rad;
+  const f=h=>Date.UTC(y,m-1,d)+(h-tz)*36e5;
+  const r={fajr:f(noon-T(-19.5)),sunrise:f(noon-T(-0.833)),dhuhr:f(noon+0.0167),asr:f(noon+T(ae)),maghrib:f(noon+T(-0.833)+0.0167),isha:f(noon+T(-17.5))};
+  r.fajr=Math.ceil(r.fajr/6e4)*6e4;r.isha=Math.ceil(r.isha/6e4)*6e4;r.asr=Math.ceil(r.asr/6e4)*6e4;r.dhuhr=Math.ceil(r.dhuhr/6e4)*6e4;r.maghrib=Math.ceil(r.maghrib/6e4)*6e4;
+  return cache[k]=r;
+}
+const endOf=(k,id,nx)=>nx==="nfajr"?times(addD(k,1)).fajr:times(k)[nx];
+let today=keyOf(Date.now()),cur=today,data={},db=null;
+function status(k,id,nx,s){ // returns [icon,cls,text]
+  const t=times(k)[id],delta=Math.round((s-t)/6e4);
+  if(s>endOf(k,id,nx))return["✗","bad","بدأت بعد خروج الوقت بـ "+Math.round((s-endOf(k,id,nx))/6e4)+" د"];
+  if(delta>LATE_MIN)return["⚠","warn","متأخرة: بدأت بعد الأذان بـ "+delta+" د"];
+  return["✓","ok",delta>0?"في الوقت: بدأت بعد الأذان بـ "+delta+" د":"في الوقت"];
+}
+function render(){
+  today=keyOf(Date.now());
+  const isT=cur===today;
+  $("dt").textContent=isT?"اليوم":new Date(cur+"T12:00:00Z").toLocaleDateString("ar",{weekday:"long",timeZone:"UTC"});
+  $("ds").textContent=new Date(cur+"T12:00:00Z").toLocaleDateString("ar",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  $("nx").disabled=cur>=today;
+  const now=Date.now(),tt=times(cur),day=data[cur]||{},list=$("list");
+  if(isT){let nxt=P.find(([id])=>times(cur)[id]>now);let tx=nxt?[nxt[1],times(cur)[nxt[0]]]:["الفجر",times(addD(cur,1)).fajr];
+    const mins=Math.max(0,Math.round((tx[1]-now)/6e4));$("next-p").innerHTML="الصلاة الجاية: <b>"+tx[0]+"</b> "+tm(tx[1])+" (بعد "+Math.floor(mins/60)+"س "+(mins%60)+"د)";}
+  else $("next-p").textContent="عرض سجل يوم سابق (للقراءة فقط)";
+  list.innerHTML="";
+  P.forEach(([id,name0,nx])=>{const name=(id==="dhuhr"&&new Date(cur+"T12:00:00Z").getUTCDay()===5)?"الظهر (صلاة الجمعة)":name0;
+    const r=(day.pr&&day.pr[id])||{},c=document.createElement("div");c.className="card";
+    const end=endOf(cur,id,nx);
+    let h='<div class="hd"><b>'+name+'</b><span>الأذان '+tm(tt[id])+' · ينتهي '+tm(end)+'</span></div>';
+    const btn=[];
+    if(!r.s){const over=Date.now()>end;h+='<div class="row '+(over?'bad':'mu')+'">'+(over?'عدّى الوقت ولم تسجّل بدء الصلاة':'لم تبدأ بعد')+'</div>';if(isT)btn.push(["بدأت الصلاة الآن","start"]);}
+    else{const st=status(cur,id,nx,r.s);
+      h+='<div class="row">دخلت الصلاة: <b>'+tm(r.s)+'</b></div><div class="row '+st[1]+'">'+st[0]+" "+st[2]+'</div>';
+      if(r.e)h+='<div class="row">سلّمت: <b>'+tm(r.e)+'</b> · مدة الصلاة '+mmss(Math.round((r.e-r.s)/1e3))+'</div>';
+      else if(isT)btn.push(["سلّمت (خلصت)","end"]);
+      if(r.t0)h+='<div class="row">جاري التسبيح: <span class="live" data-t0="'+r.t0+'" data-b="'+(r.ts||0)+'"></span></div>';
+      else if(r.ts)h+='<div class="row">التسبيح بعد الصلاة: <b>'+mmss(r.ts)+'</b> ('+r.ts+' ثانية)</div>';
+      else h+='<div class="row mu">لم تسبّح بعد</div>';
+      if(isT&&r.e&&!r.t0)btn.push([r.ts?"أكمل التسبيح":"ابدأ التسبيح","t0",1]);
+      if(isT&&r.t0)btn.push(["وقّف التسبيح","t1"]);
+    }
+    h+='<div class="btns"></div>'+(isT&&r.s?'<button class="u" data-act="reset">مسح تسجيل هذه الصلاة</button>':"");
+    c.innerHTML=h;
+    const bx=c.querySelector(".btns");
+    btn.forEach(([t,a,o])=>{const b=document.createElement("button");b.className="a"+(o?" o":"");b.textContent=t;b.onclick=()=>act(id,a);bx.appendChild(b)});
+    const u=c.querySelector(".u");if(u)u.onclick=()=>act(id,"reset");
+    list.appendChild(c);
+  });
+  const h=$("hist");h.innerHTML="<tr><th></th>"+P.map(p=>"<th>"+p[1]+"</th>").join("")+"</tr>";
+  for(let i=0;i<7;i++){const k=addD(today,-i),r=h.insertRow();r.className="r";r.onclick=()=>{cur=k;render()};
+    const c0=r.insertCell();c0.className="d";c0.textContent=i?new Date(k+"T12:00:00Z").toLocaleDateString("ar",{weekday:"short",day:"numeric",month:"numeric",timeZone:"UTC"}):"اليوم";
+    P.forEach(([id,,nx])=>{const x=data[k]&&data[k].pr&&data[k].pr[id];const c=r.insertCell();c.textContent=x&&x.s?status(k,id,nx,x.s)[0]:(Date.now()>endOf(k,id,nx)?"؟":"—")});}
+  tick();report();
+}
+function tick(){document.querySelectorAll(".live").forEach(el=>{el.textContent=mmss(+el.dataset.b+Math.max(0,Math.round((Date.now()-el.dataset.t0)/1e3)))})}
+function clock(){const n=new Date(),f=z=>n.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true,timeZone:z});$("c-eg").textContent=f("Africa/Cairo");$("c-sa").textContent=f("Asia/Riyadh");const fri=new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:TZ}).format(n)==="Fri";$("dayname").textContent="يوم "+new Intl.DateTimeFormat("ar",{weekday:"long",timeZone:TZ}).format(n)+(fri?" 🌟 جمعة مباركة":"");let h="";try{h=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric",timeZone:TZ}).format(n)+" هـ · "}catch(e){}$("hij").textContent=h+new Intl.DateTimeFormat("ar",{day:"numeric",month:"long",year:"numeric",timeZone:TZ}).format(n)+" م"}
+setInterval(tick,1000);setInterval(clock,1000);clock();
+const WORD={"✓":"في الوقت","⚠":"متأخرة","✗":"خرج الوقت","؟":"لم تُسجَّل"};
+function range(v){const dow=new Date(today+"T12:00:00Z").getUTCDay(),ws=addD(today,-((dow+1)%7)),[y,m]=today.split("-").map(Number),ms=y+"-"+pad(m)+"-01",pm=addD(ms,-1),pms=pm.slice(0,8)+"01";return{w0:[addD(today,-6),today],wl:[addD(ws,-7),addD(ws,-1)],wc:[ws,today],d30:[addD(today,-29),today],ml:[pms,pm],mc:[ms,today]}[v]}
+function rows(){const [a,b]=range($("rng").value),out=[];for(let k=a;k<=b;k=addD(k,1)){P.forEach(([id,name,nx])=>{const t=times(k)[id],end=endOf(k,id,nx),r=(data[k]&&data[k].pr&&data[k].pr[id])||{};if(!r.s&&Date.now()<=end)return;const st=r.s?status(k,id,nx,r.s):["؟","bad"];out.push({k,name,t,s:r.s,delay:r.s?Math.round((r.s-t)/6e4):null,e:r.e,dur:r.e&&r.s?Math.round((r.e-r.s)/1e3):null,ts:r.ts||0,ic:st[0],cls:st[1]})})}return out}
+function report(){const R=rows(),c=x=>R.filter(r=>r.ic===x).length,rec=R.filter(r=>r.s),ts=R.reduce((s,r)=>s+r.ts,0),avg=rec.length?Math.round(rec.reduce((s,r)=>s+r.delay,0)/rec.length):0;
+$("rsum").innerHTML='<div class="row">الإجمالي: <b>'+R.length+'</b> صلاة · ✓ '+c("✓")+' · ⚠ '+c("⚠")+' · ✗ '+c("✗")+' · ؟ '+c("؟")+'</div><div class="row">متوسط الدخول بعد الأذان: <b>'+avg+' د</b> · إجمالي التسبيح: <b>'+mmss(ts)+'</b> ('+ts+' ث)</div>';
+const t=$("rtab");t.innerHTML="<tr><th>اليوم</th><th>الصلاة</th><th>الأذان</th><th>دخلت</th><th>تأخير د</th><th>سلّمت</th><th>مدة</th><th>تسبيح ث</th><th>الحالة</th></tr>";
+R.forEach(r=>{const tr=t.insertRow();[r.k.slice(5),r.name,tm(r.t),r.s?tm(r.s):"—",r.delay??"—",r.e?tm(r.e):"—",r.dur!=null?mmss(r.dur):"—",r.ts||"—",r.ic+" "+WORD[r.ic]].forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;if(i===8)td.className=r.cls})});return R}
+function lines(){return rows().map(r=>[r.k,r.name,tm(r.t),r.s?tm(r.s):"",r.delay??"",r.e?tm(r.e):"",r.dur??"",r.ts,WORD[r.ic]])}
+$("rng").onchange=report;
+let me=null,pres={},user=null;
+async function startPresence(){try{user=await claude.use("user");if(!user){$("plist").textContent="غير متاح";return}me=await user.id();const beat=()=>{if(document.visibilityState==="visible"&&db)db.doc("presence/"+me).set({t:Date.now()}).catch(()=>{})};beat();setInterval(beat,30000);document.addEventListener("visibilitychange",beat);db.collection("presence").onSnapshot(s=>{pres={};s.docs.forEach(d=>{pres[d.id]=d.data().t});renderPres()});setInterval(renderPres,30000)}catch(e){}}
+async function renderPres(){const el=$("plist"),ids=Object.keys(pres);if(!ids.length){el.textContent="لا أحد حتى الآن";return}let ps={};try{ps=await user.profiles(ids)}catch(e){}
+const nmOf=id=>id===me?"أنت":((ps[id]&&ps[id].name)||"الطرف الآخر"),fm=t=>new Date(t).toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:TZ});el.innerHTML="";
+ids.sort((a,b)=>pres[b]-pres[a]).forEach(id=>{const on=Date.now()-pres[id]<75000,d=document.createElement("div");d.className="row";d.textContent=(on?"🟢 ":"⚪ ")+nmOf(id)+": "+(on?"متصل الآن":"آخر دخول "+fm(pres[id]));el.appendChild(d)});
+let la=0,lb="";for(const k in data){if((data[k].at||0)>la){la=data[k].at;lb=data[k].by}}
+if(la){const d=document.createElement("div");d.className="row mu";d.textContent="آخر تسجيل صلاة: "+nmOf(lb)+" · "+fm(la);el.appendChild(d)}}
+$("csv").onclick=async()=>{try{const d=await claude.use("downloads");if(!d){$("msg").textContent="التنزيل غير متاح هنا، استخدم زر النسخ.";return}const L=[["التاريخ","الصلاة","الأذان","دخلت","التأخير (د)","سلّمت","مدة الصلاة (ث)","التسبيح (ث)","الحالة"]].concat(lines());await d.save({filename:"prayer-"+$("rng").value+"-"+today+".csv",data:"\uFEFF"+L.map(r=>r.join(",")).join("\n")})}catch(e){$("msg").textContent="ما اتنزلش الملف."}};
+$("cp").onclick=async()=>{const txt=lines().map(r=>r.join(" | ")).join("\n");try{await navigator.clipboard.writeText(txt);$("msg").textContent="تم نسخ التقرير."}catch(e){$("msg").textContent="النسخ غير متاح، استخدم تنزيل CSV."}};setInterval(()=>{render()},30000);
+async function act(id,a){
+  const day=JSON.parse(JSON.stringify(data[cur]||{})),pr=day.pr=day.pr||{},r=pr[id]=pr[id]||{},n=Date.now();
+  if(a==="start")r.s=n;
+  else if(a==="end")r.e=n;
+  else if(a==="t0")r.t0=n;
+  else if(a==="t1"){r.ts=(r.ts||0)+Math.max(1,Math.round((n-r.t0)/1e3));r.t0=null}
+  else if(a==="reset")delete pr[id];
+  day.at=n;day.by=me||"";data[cur]=day;render();
+  if(!db){$("msg").textContent="مفيش صلاحية للحفظ. افتح اللينك من حسابك.";return}
+  try{await db.doc("days/"+cur).set(day);$("msg").textContent=""}catch(e){$("msg").textContent="ما اتحفظش. اتأكد من صلاحية التعديل (Contributor).";}
+}
+$("pv").onclick=()=>{cur=addD(cur,-1);render()};
+$("nx").onclick=()=>{if(cur<today){cur=addD(cur,1);render()}};
+render();
+(async()=>{
+  try{db=await claude.use("db");
+    if(!db){$("msg").textContent="سجّل الدخول لحسابك وافتح اللينك علشان تشوف وتحدّث.";return}
+    let got=false;startPresence();setTimeout(()=>{if(!got)$("msg").textContent="التحميل بطيء، اتأكد من الاتصال."},10000);
+    db.collection("days").onSnapshot(s=>{got=true;$("msg").textContent="";const n={};s.docs.forEach(d=>{n[d.id]=d.data()});data=n;render();if(user)renderPres()},()=>{$("msg").textContent="مشكلة في التحميل."});
+  }catch(e){$("msg").textContent="مشكلة في التحميل."}
+})();
+})();</script>
+</body>
+</html>
